@@ -81,19 +81,23 @@ const GA_TITLE_HOME = 'Sofia Fenzi | Home';     // quando qualcuno arriva sul si
 const GA_TITLE_PREZZI = 'Sofia Fenzi | Prezzi'; // quando vengono visualizzati i box dei prezzi
 const GA_TITLE_CONTATTO = 'Sofia Fenzi | Contatto'; // quando si preme un pulsante WhatsApp
 
-// Solo i pulsanti WhatsApp contano come contatto. Come per Home e Prezzi, per Google è una
-// visualizzazione di pagina con titolo dedicato; il pulsante premuto è in "event_label"
-// (data-label, oppure il testo del pulsante)
+// Solo i pulsanti WhatsApp contano come contatto. A ogni clic parte l'evento "contact_click", con il nome
+// del pulsante in "event_label" (data-label, che dice dove si trova). In più, una sola volta per visita,
+// una visualizzazione di pagina "Contatto", così compare nel report delle pagine accanto a Home e Prezzi
 function trackButtonClicks() {
+  let contactViewSent = false;
   document.querySelectorAll('a[href^="https://wa.me"]').forEach(el => {
     el.addEventListener('click', () => {
       const label = el.dataset.label || el.textContent.replace(/\s+/g, ' ').trim();
       if (window.gtag) {
-        window.gtag('event', 'page_view', {
-          page_title: GA_TITLE_CONTATTO,
-          page_location: location.origin + location.pathname + '#contatto',
-          event_label: label
-        });
+        window.gtag('event', 'contact_click', { event_category: 'contatto', event_label: label, link_url: el.href });
+        if (!contactViewSent) {
+          contactViewSent = true;
+          window.gtag('event', 'page_view', {
+            page_title: GA_TITLE_CONTATTO,
+            page_location: location.origin + location.pathname + location.search + '#contatto'
+          });
+        }
       }
       if (window.fbq) {
         window.fbq('track', 'Contact', { method: label });

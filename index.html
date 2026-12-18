@@ -3,15 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#ffffff">
 <title>Sofia Fenzi | Dietista</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612121811">
+<link rel="stylesheet" href="style.css?v=202612181250">
 </head>
 <body>
+<a class="skip-link" href="#contenuto">Vai al contenuto</a>
+<!-- COOKIE BANNER -->
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-labelledby="cookieTitle">
+  <div class="cookie-banner-inner">
+    <div class="cookie-banner-text">
+      <h3 id="cookieTitle">Questo sito web utilizza i cookie</h3>
+      <p>Utilizziamo i cookie per personalizzare contenuti ed annunci, per fornire funzionalità dei social media e per analizzare il nostro traffico. Condividiamo inoltre informazioni sul modo in cui utilizza il nostro sito con i nostri partner che si occupano di analisi dei dati web, pubblicità e social media, i quali potrebbero combinarle con altre informazioni che ha fornito loro o che hanno raccolto dal suo utilizzo dei loro servizi. Questo sito utilizza diversi tipi di cookie. Alcuni cookie sono collocati da servizi di terzi che compaiono sulle nostre pagine. <a href="cookie-policy.html" class="cookie-policy-link">Dichiarazione cookie</a> · <a href="privacy-policy.html" class="cookie-policy-link">Informativa Privacy</a></p>
+    </div>
+    <div class="cookie-banner-actions">
+      <button type="button" class="btn btn-outline" id="cookieReject">Rifiuta</button>
+      <button type="button" class="btn btn-primary" id="cookieAccept">Accetta</button>
+    </div>
+  </div>
+</div>
+
 
 <!-- NAVBAR -->
 <header class="navbar">
@@ -19,7 +36,7 @@
     <a href="#hero" class="logo">
       <img src="images/logo-sm.webp" alt="Sofia Fenzi - Dietista" class="logo-img" width="120" height="113">
     </a>
-    <nav class="nav-links">
+    <nav class="nav-links" id="navLinks" aria-label="Principale">
       <a href="#hero">Home</a>
       <a href="#chi-sono">Chi Sono</a>
       <a href="#servizi">Servizi</a>
@@ -28,13 +45,15 @@
       <a href="#faq">FAQ</a>
       <a href="#contatti">Contatti</a>
     </nav>
-    <button class="hamburger" aria-label="Apri menu">
+    <button class="hamburger" aria-label="Apri menu" aria-expanded="false" aria-controls="navLinks">
       <span></span>
       <span></span>
       <span></span>
     </button>
   </div>
 </header>
+
+<main id="contenuto" tabindex="-1">
 
 <!-- HERO: FOTO + NOME -->
 <section class="hero-photo" id="hero">
@@ -215,7 +234,7 @@
     </div>
 
     <div class="inc-cta">
-      <a href="https://wa.me/393487348278?text=Buongiorno%20Sofia%2C%20ho%20visto%20il%20sito%20e%20vorrei%20prenotare%20una%20visita.%20Modalit%C3%A0%3A%20in%20studio%20%2F%20Online" target="_blank" rel="noopener" class="btn btn-primary" data-label="Prenota - Cosa comprende">Prenota su WhatsApp</a>
+      <a href="https://wa.me/393487348278?text=Buongiorno%20Sofia%2C%20ho%20visto%20il%20sito%20e%20vorrei%20prenotare%20una%20visita.%20Modalit%C3%A0%3A%20in%20studio%20%2F%20Online" target="_blank" class="btn btn-primary" data-label="Prenota - Cosa comprende" rel="noopener noreferrer">Continua su WhatsApp</a>
     </div>
   </div>
 </section>
@@ -268,20 +287,15 @@
   </div>
 </section>
 
-<!-- PROMOZIONE (si nasconde da sola dopo la scadenza) -->
-<section class="promo" id="promo" data-deadline="2026-11-30T23:59:59+01:00">
+<!-- AVVISO PREZZI CON TIMER (si nasconde da sola dopo la scadenza) -->
+<section class="promo" id="promo" data-deadline="2027-01-06T23:59:59+01:00">
   <div class="container">
     <div class="promo-box reveal">
-      <h2 class="section-title">Novembre: una visita di controllo in regalo</h2>
-      <p class="promo-lead">Scegli il Percorso 3 o 6 mesi entro il 30 novembre e ricevi in più:</p>
+      <span class="promo-label">Ultimi giorni</span>
+      <h2 class="section-title">Hai tempo fino al 6 gennaio</h2>
+      <p class="promo-lead">Dal 7 i prezzi delle visite aumentano. Prenota ora e mantieni quelli attuali.</p>
 
-      <div class="promo-value">
-        <span class="promo-value-name">Visita di controllo</span>
-        <span class="promo-value-price"><s>€50</s><strong>Gratis</strong></span>
-      </div>
-
-      <div class="promo-timer" role="timer" aria-label="Tempo rimasto per l'offerta">
-        <p class="promo-timer-title">L'offerta termina tra</p>
+      <div class="promo-timer" role="timer" aria-label="Tempo rimasto per bloccare i prezzi attuali">
         <div class="promo-countdown">
           <div class="promo-unit"><span class="promo-num" data-unit="days">00</span><span class="promo-unit-label">giorni</span></div>
           <div class="promo-unit"><span class="promo-num" data-unit="hours">00</span><span class="promo-unit-label">ore</span></div>
@@ -290,7 +304,7 @@
         </div>
       </div>
 
-      <a href="https://wa.me/393487348278?text=Buongiorno%20Sofia%2C%20ho%20visto%20il%20sito%20e%20vorrei%20approfittare%20dell%27offerta%20di%20novembre.%20Modalit%C3%A0%3A%20in%20studio%20%2F%20Online" target="_blank" rel="noopener" class="btn btn-primary" data-label="Offerta del mese">Approfitta dell'offerta</a>
+      <a data-label="Blocca i prezzi" href="https://wa.me/393487348278?text=Buongiorno%20Sofia%2C%20ho%20visto%20il%20sito%20e%20vorrei%20bloccare%20i%20prezzi%20attuali.%20Modalit%C3%A0%3A%20in%20studio%20%2F%20Online" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Blocca i prezzi</a>
     </div>
   </div>
 </section>
@@ -308,14 +322,14 @@
             <strong>Prima visita</strong>
             <small>~60 minuti</small>
           </span>
-          <span class="price-amount">€110</span>
+          <span class="price-amount" data-price-after="€150">€110</span>
         </div>
         <div class="price-row">
           <span class="price-name">
             <strong>Visita di controllo</strong>
             <small>~30 minuti</small>
           </span>
-          <span class="price-amount">€50</span>
+          <span class="price-amount" data-price-after="€70">€50</span>
         </div>
       </div>
 
@@ -326,14 +340,14 @@
             <strong>Percorso 3 Mesi</strong>
             <small>1 visita + 2 controlli</small>
           </span>
-          <span class="price-amount"><s>€210</s>€189</span>
+          <span class="price-amount" data-price-after="&lt;s&gt;€290&lt;/s&gt;€260"><s>€210</s>€189</span>
         </div>
         <div class="price-row">
           <span class="price-name">
             <strong>Percorso 6 Mesi</strong>
             <small>1 visita + 5 controlli</small>
           </span>
-          <span class="price-amount"><s>€360</s>€299</span>
+          <span class="price-amount" data-price-after="&lt;s&gt;€500&lt;/s&gt;€420"><s>€360</s>€299</span>
         </div>
       </div>
     </div>
@@ -378,7 +392,7 @@
       </li>
     </ul>
   </div>
-  <a href="https://wa.me/393487348278?text=Buongiorno%20Sofia%2C%20ho%20visto%20il%20sito%20e%20vorrei%20prenotare%20una%20visita.%20Modalit%C3%A0%3A%20in%20studio%20%2F%20Online" target="_blank" rel="noopener" class="btn btn-primary" data-label="Prenota - Garanzia">Prenota su WhatsApp</a>
+  <a href="https://wa.me/393487348278?text=Buongiorno%20Sofia%2C%20ho%20visto%20il%20sito%20e%20vorrei%20prenotare%20una%20visita.%20Modalit%C3%A0%3A%20in%20studio%20%2F%20Online" target="_blank" class="btn btn-primary" data-label="Prenota - Garanzia" rel="noopener noreferrer">Continua su WhatsApp</a>
   <p class="cta-reassure">Nessun pagamento anticipato · In studio a Verona o Online</p>
 </div>
 
@@ -490,7 +504,7 @@
         <h2>HAI BISOGNO DI ALTRE INFORMAZIONI?</h2>
         <p>Premi qui sotto per scrivermi direttamente su WhatsApp.</p>
       </div>
-      <a href="https://wa.me/393487348278?text=Buongiorno%20Sofia%2C%20ho%20visto%20il%20sito%20e%20vorrei%20chiedere%20maggiori%20informazioni%20sui%20percorsi.%20Modalit%C3%A0%3A%20in%20studio%20%2F%20Online" target="_blank" rel="noopener" class="btn btn-primary" data-label="Domanda - Altre informazioni">Fammi una domanda</a>
+      <a href="https://wa.me/393487348278?text=Buongiorno%20Sofia%2C%20ho%20visto%20il%20sito%20e%20vorrei%20chiedere%20maggiori%20informazioni%20sui%20percorsi.%20Modalit%C3%A0%3A%20in%20studio%20%2F%20Online" target="_blank" class="btn btn-primary" data-label="Domanda - Altre informazioni" rel="noopener noreferrer">Fammi una domanda</a>
     </div>
   </div>
 </div>
@@ -503,21 +517,21 @@
       <div class="contact-item reveal">
         <div class="ic">📍</div>
         <div>
-          <h4>Studio</h4>
-          <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Via%20Centro%2015A%2C%20Verona%20VR" target="_blank" rel="noopener">Via Centro 15A, Verona (VR)</a></p>
+          <h3>Studio</h3>
+          <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Via%20Centro%2015A%2C%20Verona%20VR" target="_blank" rel="noopener noreferrer">Via Centro 15A, Verona (VR)</a></p>
         </div>
       </div>
       <div class="contact-item reveal">
         <div class="ic">✉️</div>
         <div>
-          <h4>Email</h4>
+          <h3>Email</h3>
           <p><a href="mailto:sofiafenzidietista@gmail.com">sofiafenzidietista@gmail.com</a></p>
         </div>
       </div>
       <div class="contact-item reveal">
         <div class="ic">📞</div>
         <div>
-          <h4>Telefono</h4>
+          <h3>Telefono</h3>
           <p><a href="tel:+393487348278">+39 348 7348278</a></p>
         </div>
       </div>
@@ -530,13 +544,15 @@
           </svg>
         </div>
         <div>
-          <h4>Instagram</h4>
-          <p><a href="https://instagram.com/sofiafenzi_dietista" target="_blank" rel="noopener">sofiafenzi_dietista</a></p>
+          <h3>Instagram</h3>
+          <p><a href="https://instagram.com/sofiafenzi_dietista" target="_blank" rel="noopener noreferrer">sofiafenzi_dietista</a></p>
         </div>
       </div>
     </div>
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="container">
@@ -544,25 +560,13 @@
     <div class="footer-links">
       <a href="cookie-policy.html">Cookie Policy</a>
       <span class="footer-sep">·</span>
+      <a href="privacy-policy.html">Informativa Privacy</a>
+      <span class="footer-sep">·</span>
       <a href="#" class="cookie-preferences-link">Preferenze Cookie</a>
     </div>
   </div>
 </footer>
 
-<!-- COOKIE BANNER -->
-<div class="cookie-banner" id="cookieBanner">
-  <div class="cookie-banner-inner">
-    <div class="cookie-banner-text">
-      <h3>Questo sito web utilizza i cookie</h3>
-      <p>Utilizziamo i cookie per personalizzare contenuti ed annunci, per fornire funzionalità dei social media e per analizzare il nostro traffico. Condividiamo inoltre informazioni sul modo in cui utilizza il nostro sito con i nostri partner che si occupano di analisi dei dati web, pubblicità e social media, i quali potrebbero combinarle con altre informazioni che ha fornito loro o che hanno raccolto dal suo utilizzo dei loro servizi. Questo sito utilizza diversi tipi di cookie. Alcuni cookie sono collocati da servizi di terzi che compaiono sulle nostre pagine. <a href="cookie-policy.html" class="cookie-policy-link">Dichiarazione cookie</a></p>
-    </div>
-    <div class="cookie-banner-actions">
-      <button type="button" class="btn btn-outline" id="cookieReject">Rifiuta</button>
-      <button type="button" class="btn btn-primary" id="cookieAccept">Accetta</button>
-    </div>
-  </div>
-</div>
-
-<script src="script.js?v=202612121811"></script>
+<script src="script.js?v=202612181250"></script>
 </body>
 </html>

@@ -110,7 +110,7 @@ ul {
 }
 
 .logo .logo-role {
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   letter-spacing: 3px;
   text-transform: uppercase;
   color: var(--muted);
@@ -401,7 +401,7 @@ section {
   text-align: center;
   text-transform: uppercase;
   letter-spacing: 4px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--green-700);
   margin-bottom: 14px;
@@ -523,7 +523,7 @@ section {
 .service-subtitle {
   display: block;
   color: var(--green-700);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 1.3px;
@@ -682,7 +682,7 @@ section {
   font-size: 1rem;
 }
 
-.contact-item h4 {
+.contact-item h3 {
   font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -1094,7 +1094,7 @@ footer span {
   transform: translateX(-50%);
   background: var(--green-900);
   color: #fff;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 600;
   padding: 6px 18px;
   border-radius: 30px;
@@ -1260,7 +1260,7 @@ footer span {
 .guarantee-eyebrow {
   display: block;
   margin-bottom: 2px;
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -1470,7 +1470,7 @@ footer span {
   display: block;
   margin-top: 4px;
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 1.5px;
   text-transform: uppercase;
 }
@@ -1551,7 +1551,7 @@ footer span {
     --promo-num: 2.7rem;
   }
   .promo-unit-label {
-    font-size: 0.62rem;
+    font-size: 0.75rem;
     letter-spacing: 0.5px;
   }
   .promo .btn {
@@ -1740,7 +1740,7 @@ footer span {
   }
   .hero-role {
     letter-spacing: 3px;
-    font-size: 0.68rem;
+    font-size: 0.75rem;
   }
   .hero-role::before,
   .hero-role::after {
@@ -1856,7 +1856,7 @@ footer span {
 
 .cookie-banner-actions .btn {
   padding: 12px 26px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 @media (max-width: 700px) {
@@ -1885,7 +1885,7 @@ footer span {
     margin-bottom: 4px;
   }
   .cookie-banner-text p {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     line-height: 1.5;
     max-height: 4.5em;
     overflow-y: auto;
@@ -1896,7 +1896,7 @@ footer span {
   }
   .cookie-banner-actions .btn {
     padding: 10px 18px;
-    font-size: 0.68rem;
+    font-size: 0.75rem;
   }
 }
 
@@ -2260,7 +2260,7 @@ footer span {
   display: block;
   margin-bottom: 12px;
   color: var(--green-600);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 1.2px;
   text-transform: uppercase;
@@ -2302,7 +2302,7 @@ footer span {
     font-size: 1.25rem;
   }
   .mode-place {
-    font-size: 0.64rem;
+    font-size: 0.75rem;
     letter-spacing: 0.6px;
   }
   .mode-card p {
@@ -2354,4 +2354,98 @@ footer span {
   color: var(--muted);
   font-size: 0.95rem;
   line-height: 1.5;
+}
+
+/* ===== Accessibilità ===== */
+/* link "Vai al contenuto": visibile solo quando riceve il focus da tastiera */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 2000;
+  padding: 10px 16px;
+  color: #fff;
+  background: var(--green-900);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 4px;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* focus da tastiera ben visibile: verde scuro sui fondi chiari, bianco sui fondi scuri */
+:focus-visible {
+  outline: 3px solid var(--green-700);
+  outline-offset: 3px;
+}
+
+.offer-cta :focus-visible,
+.promo :focus-visible,
+.inc-card-extra :focus-visible,
+.journey-step-result :focus-visible {
+  outline-color: #fff;
+}
+
+.promo-box :focus-visible {
+  outline-color: var(--green-700);
+}
+
+.faq-question:focus-visible {
+  outline-offset: -3px;
+}
+
+.cookie-banner :focus-visible {
+  outline-offset: 2px;
+}
+
+/* risposte FAQ chiuse: non vengono lette né raggiunte con la tabulazione */
+.faq-answer {
+  visibility: hidden;
+  transition: max-height 0.35s ease, padding 0.35s ease, visibility 0s linear 0.35s;
+}
+
+.faq-item.active .faq-answer {
+  visibility: visible;
+  transition: max-height 0.35s ease, padding 0.35s ease, visibility 0s;
+}
+
+/* banner cookie chiuso: fuori anche dalla tabulazione */
+.cookie-banner {
+  visibility: hidden;
+  transition: transform 0.4s ease, visibility 0s linear 0.4s;
+}
+
+.cookie-banner.show {
+  visibility: visible;
+  transition: transform 0.4s ease, visibility 0s;
+}
+
+/* menu mobile chiuso: i link non si raggiungono con la tabulazione */
+@media (max-width: 880px) {
+  .nav-links {
+    visibility: hidden;
+    transition: right 0.4s ease, visibility 0s linear 0.4s;
+  }
+  .nav-links.open {
+    visibility: visible;
+    transition: right 0.4s ease, visibility 0s;
+  }
+}
+
+/* avviso prezzi: etichetta sopra il titolo */
+.promo-label {
+  display: block;
+  margin-bottom: 12px;
+  color: #8a6414;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
